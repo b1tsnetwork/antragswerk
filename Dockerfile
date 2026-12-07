@@ -9,7 +9,7 @@ ARG TARGETOS=linux
 ARG TARGETARCH=amd64
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" -o /antragswerk ./cmd/antragswerk
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Antragswerk" org.opencontainers.image.version="${VERSION}"
 RUN apk add --no-cache ca-certificates tzdata && adduser -D -H -u 10001 aw && mkdir /data && chown aw /data
